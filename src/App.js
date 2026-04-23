@@ -11,7 +11,7 @@ function App() {
 
   return (
     <div className="App">
-      <h2>Problem 3</h2>
+      <h2>Meri McGinnis | Uniquename: meriryan</h2>
       <div id="box-container">
         {boxes.map(id => (
           <Box key={id} id={id} onRemove={removeBox} />
