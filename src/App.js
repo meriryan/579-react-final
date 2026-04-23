@@ -1,31 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
-import TestComponent from "./components/TestComponent";
-
-const Comp = () => {
-  return <p>This is a comp component</p>
-}
+import { useState } from "react";
+import Box from "./components/Box";
+import "./App.css";
 
 function App() {
-  return (
-    <div className="App" id='root'>
-            <TestComponent />
+  const [boxes, setBoxes] = useState([1, 2, 3, 4, 5]);
 
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <Comp />
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+  const removeBox = (id) => {
+    setBoxes(prev => prev.filter(boxId => boxId !== id));
+  };
+
+  return (
+    <div className="App">
+      <h2>Problem 3</h2>
+      <div id="box-container">
+        {boxes.map(id => (
+          <Box key={id} id={id} onRemove={removeBox} />
+        ))}
+      </div>
     </div>
   );
 }
